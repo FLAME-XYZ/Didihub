@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taruhan Tebak-Tebakan</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e9ecef;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 2em;
+            color: #343a40;
+        }
+        .tab-container {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 20px;
+        }
+        .tab-button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .tab-button.active {
+            background-color: #0056b3;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .timer {
+            font-size: 1.5em;
+            color: #007bff;
+            margin: 10px 0;
+        }
+        .button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px;
+        }
+        .button:hover {
+            background-color: #0056b3;
+        }
+        .button-group {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+        .button-group button {
+            flex: 1;
+            margin: 5px;
+        }
+        .number-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            margin: 10px 0;
+        }
+        .number-grid button {
+            background-color: #6c757d;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 15px;
+            font-size: 16px;
+            cursor: pointer;
+            text-align: center;
+        }
+        .number-grid button:hover {
+            background-color: #5a6268;
+        }
+        select, input[type="number"] {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+            border-radius: 5px;
+            border: 1px solid #ced4da;
+        }
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        .history-table th, .history-table td {
+            border: 1px solid #dee2e6;
+            padding: 8px;
+            text-align: center;
+        }
+        .history-table th {
+            background-color: #f8f9fa;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .footer p {
+            margin: 5px 0;
+            font-size: 1em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Taruhan Tebak-Tebakan</h1>
+        </div>
+
+        <div class="section">
+         <p>Saldo: <span id="balance">1000</span></p>
+            <label for="betAmount">Jumlah Taruhan:</label>
+            <select id="betAmount">
+                <option value="2000">2000</option>
+                <option value="10000">10000</option>
+                <option value="100000">100000</option>
+            </select>
+        </div>
+        <div class="tab-container">
+            <button class="tab-button active" onclick="showTab('superCepat')">Super Cepat</button>
+            <button class="tab-button" onclick="showTab('cepat')">Cepat</button>
+            <button class="tab-button" onclick="showTab('standar')">Standar</button>
+        </div>
+
+        <div id="superCepat" class="tab-content active">
+            <p id="superCepatTimer" class="timer">00:30</p>
+            <div class="button-group">
+                <button class="button" onclick="placeBet('Hijau', 'superCepat')">Hijau</button>
+                <button class="button" onclick="placeBet('Ungu', 'superCepat')">Ungu</button>
+                <button class="button" onclick="placeBet('Merah', 'superCepat')">Merah</button>
+            </div>
+            <div class="number-grid">
+                <button onclick="placeNumberBet(0, 'superCepat')">0</button>
+                <button onclick="placeNumberBet(1, 'superCepat')">1</button>
+                <button onclick="placeNumberBet(2, 'superCepat')">2</button>
+                <button onclick="placeNumberBet(3, 'superCepat')">3</button>
+                <button onclick="placeNumberBet(4, 'superCepat')">4</button>
+                <button onclick="placeNumberBet(5, 'superCepat')">5</button>
+                <button onclick="placeNumberBet(6, 'superCepat')">6</button>
+                <button onclick="placeNumberBet(7, 'superCepat')">7</button>
+                <button onclick="placeNumberBet(8, 'superCepat')">8</button>
+                <button onclick="placeNumberBet(9, 'superCepat')">9</button>
+            </div>
+            <div class="button-group">
+                <button class="button" onclick="placeSizeBet('Besar', 'superCepat')">Besar</button>
+                <button class="button" onclick="placeSizeBet('Kecil', 'superCepat')">Kecil</button>
+            </div>
+            <h3>Riwayat Hasil Super Cepat</h3>
+            <table id="superCepatHistory" class="history-table">
+                <thead>
+                    <tr>
+                        <th>Periode</th>
+                        <th>Jumlah</th>
+                        <th>Hasil</th>
+                        <th>Taruhan</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+
+        <div id="cepat" class="tab-content">
+            <p id="cepatTimer" class="timer">00:45</p>
+            <div class="button-group">
+                <button class="button" onclick="placeBet('Hijau', 'cepat')">Hijau</button>
+                <button class="button" onclick="placeBet('Ungu', 'cepat')">Ungu</button>
+                <button class="button" onclick="placeBet('Merah', 'cepat')">Merah</button>
+            </div>
+            <div class="number-grid">
+                <button onclick="placeNumberBet(0, 'cepat')">0</button>
+                <button onclick="placeNumberBet(1, 'cepat')">1</button>
+                <button onclick="placeNumberBet(2, 'cepat')">2</button>
+                <button onclick="placeNumberBet(3, 'cepat')">3</button>
+                <button onclick="placeNumberBet(4, 'cepat')">4</button>
+                <button onclick="placeNumberBet(5, 'cepat')">5</button>
+                <button onclick="placeNumberBet(6, 'cepat')">6</button>
+                <button onclick="placeNumberBet(7, 'cepat')">7</button>
+                <button onclick="placeNumberBet(8, 'cepat')">8</button>
+                <button onclick="placeNumberBet(9, 'cepat')">9</button>
+            </div>
+            <div class="button-group">
+                <button class="button" onclick="placeSizeBet('Besar', 'cepat')">Besar</button>
+                <button class="button" onclick="placeSizeBet('Kecil', 'cepat')">Kecil</button>
+            </div>
+            <h3>Riwayat Hasil Cepat</h3>
+            <table id="cepatHistory" class="history-table">
+                <thead>
+                    <tr>
+                        <th>Periode</th>
+                        <th>Jumlah</th>
+                        <th>Hasil</th>
+                        <th>Taruhan</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+
+        <div id="standar" class="tab-content">
+            <p id="standarTimer" class="timer">01:00</p>
+            <div class="button-group">
+                <button class="button" onclick="placeBet('Hijau', 'standar')">Hijau</button>
+                <button class="button" onclick="placeBet('Ungu', 'standar')">Ungu</button>
+                <button class="button" onclick="placeBet('Merah', 'standar')">Merah</button>
+            </div>
+            <div class="number-grid">
+                <button onclick="placeNumberBet(0, 'standar')">0</button>
+                <button onclick="placeNumberBet(1, 'standar')">1</button>
+                <button onclick="placeNumberBet(2, 'standar')">2</button>
+                <button onclick="placeNumberBet(3, 'standar')">3</button>
+                <button onclick="placeNumberBet(4, 'standar')">4</button>
+                <button onclick="placeNumberBet(5, 'standar')">5</button>
+                <button onclick="placeNumberBet(6, 'standar')">6</button>
+                <button onclick="placeNumberBet(7, 'standar')">7</button>
+                <button onclick="placeNumberBet(8, 'standar')">8</button>
+                <button onclick="placeNumberBet(9, 'standar')">9</button>
+            </div>
+            <div class="button-group">
+                <button class="button" onclick="placeSizeBet('Besar', 'standar')">Besar</button>
+                <button class="button" onclick="placeSizeBet('Kecil', 'standar')">Kecil</button>
+            </div>
+            <h3>Riwayat Hasil Standar</h3>
+            <table id="standarHistory" class="history-table">
+                <thead>
+                    <tr>
+                        <th>Periode</th>
+                        <th>Jumlah</th>
+                        <th>Hasil</th>
+                        <th>Taruhan</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+
+        <div class="footer">
+            <div>
+                <label for="depositAmount">Deposit:</label>
+                <input type="number" id="depositAmount" min="1" max="10000">
+                <button class="button" onclick="deposit()">Deposit</button>
+            </div>
+            <div>
+                <label for="withdrawAmount">Penarikan:</label>
+                <input type="number" id="withdrawAmount" min="1" max="10000">
+                <button class="button" onclick="withdraw()">Penarikan</button>
+            </div>
+            <p id="result">Hasil: -</p>
+        </div>
+    </div>
+
+    <script>
+        let selectedBet = null;
+        let betAmount = 0;
+        let balance = parseInt(localStorage.getItem('balance')) || 1000;
+
+        function showTab(tabId) {
+            const tabs = document.querySelectorAll('.tab-content');
+            const buttons = document.querySelectorAll('.tab-button');
+            
+            tabs.forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            buttons.forEach(button => {
+                button.classList.remove('active');
+            });
+            
+            document.getElementById(tabId).classList.add('active');
+            document.querySelector(`.tab-button[onclick="showTab('${tabId}')"]`).classList.add('active');
+        }
+
+        function startTimer(duration, display, historyElement, mode) {
+            let timer = duration;
+            setInterval(function () {
+                let minutes = Math.floor(timer / 60);
+                let seconds = timer % 60;
+
+                minutes = minutes < 10 ? "0" + minutes : minutes;
+                seconds = seconds < 10 ? "0" + seconds : seconds;
+
+                display.textContent = minutes + ":" + seconds;
+
+                if (--timer < 0) {
+                    const resultNumber = Math.floor(Math.random() * 10);
+                    const result = getRandomResult();
+                    resolveBet(result, resultNumber, mode);
+                    addHistory(historyElement, result, mode);
+                    timer = duration; // Reset timer
+                }
+            }, 1000);
+        }
+
+        function getRandomResult() {
+            const results = ['Hijau', 'Ungu', 'Merah', 'Besar', 'Kecil'];
+            return results[Math.floor(Math.random() * results.length)];
+        }
+
+        function placeBet(bet, mode) {
+            selectedBet = bet;
+            betAmount = parseInt(document.getElementById('betAmount').value);
+
+            if (isNaN(betAmount) || betAmount <= 0) {
+                alert("Jumlah taruhan tidak valid.");
+                return;
+            }
+
+            if (betAmount > balance) {
+                alert("Saldo tidak cukup untuk taruhan ini.");
+                selectedBet = null;
+                betAmount = 0;
+                return;
+            }
+
+            // Kurangi saldo dengan biaya taruhan sebelum hasil
+            balance -= betAmount;
+            localStorage.setItem('balance', balance);
+            document.getElementById('balance').textContent = balance;
+            alert(`Taruhan ditempatkan pada ${selectedBet}. Tunggu hasil...`);
+        }
+
+        function placeNumberBet(number, mode) {
+            selectedBet = number;
+            betAmount = parseInt(document.getElementById('betAmount').value);
+
+            if (isNaN(betAmount) || betAmount <= 0) {
+                alert("Jumlah taruhan tidak valid.");
+                return;
+            }
+
+            if (betAmount > balance) {
+                alert("Saldo tidak cukup untuk taruhan ini.");
+                selectedBet = null;
+                betAmount = 0;
+                return;
+            }
+
+            // Kurangi saldo dengan biaya taruhan sebelum hasil
+            balance -= betAmount;
+            localStorage.setItem('balance', balance);
+            document.getElementById('balance').textContent = balance;
+            alert(`Taruhan ditempatkan pada angka ${selectedBet}. Tunggu hasil...`);
+        }
+
+        function placeSizeBet(size, mode) {
+            selectedBet = size;
+            betAmount = parseInt(document.getElementById('betAmount').value);
+
+            if (isNaN(betAmount) || betAmount <= 0) {
+                alert("Jumlah taruhan tidak valid.");
+                return;
+            }
+
+            if (betAmount > balance) {
+                alert("Saldo tidak cukup untuk taruhan ini.");
+                selectedBet = null;
+                betAmount = 0;
+                return;
+            }
+
+            // Kurangi saldo dengan biaya taruhan sebelum hasil
+            balance -= betAmount;
+            localStorage.setItem('balance', balance);
+            document.getElementById('balance').textContent = balance;
+            alert(`Taruhan ditempatkan pada ${selectedBet}. Tunggu hasil...`);
+        }
+
+        function resolveBet(result, resultNumber, mode) {
+            let resultMessage = `Hasil: ${resultNumber}.`;
+            const commission = 0.005; // Komisi 0.5%
+
+            if (result === selectedBet) {
+                let winnings = betAmount * (1 - commission);
+                balance += winnings;
+                resultMessage += ` Tebakan benar (${resultNumber}).`;
+            } else {
+                resultMessage += ` Tebakan salah (${resultNumber}).`;
+            }
+
+            localStorage.setItem('balance', balance);
+            document.getElementById('balance').textContent = balance;
+            document.getElementById('result').textContent = resultMessage;
+
+            selectedBet = null;
+            betAmount = 0;
+        }
+
+        function addHistory(historyElement, result, mode) {
+            const betHistoryElement = historyElement.querySelector('tbody');
+            const newRow = betHistoryElement.insertRow();
+            const periodCell = newRow.insertCell(0);
+            const amountCell = newRow.insertCell(1);
+            const resultCell = newRow.insertCell(2);
+            const betCell = newRow.insertCell(3);
+
+            periodCell.textContent = new Date().toISOString().replace(/T/, ' ').replace(/\..+/, '');
+            amountCell.textContent = betAmount;
+            resultCell.textContent = result;
+            betCell.textContent = selectedBet;
+        }
+
+        function deposit() {
+            const depositAmount = parseInt(document.getElementById('depositAmount').value);
+            if (isNaN(depositAmount) || depositAmount <= 0) {
+                alert('Jumlah deposit tidak valid.');
+                return;
+            }
+            balance += depositAmount;
+            localStorage.setItem('balance', balance);
+            document.getElementById('balance').textContent = balance;
+        }
+
+        function withdraw() {
+            const withdrawAmount = parseInt(document.getElementById('withdrawAmount').value);
+            if (isNaN(withdrawAmount) || withdrawAmount <= 0 || withdrawAmount > balance) {
+                alert('Jumlah penarikan tidak valid atau saldo tidak cukup.');
+                return;
+            }
+            balance -= withdrawAmount;
+            localStorage.setItem('balance', balance);
+            document.getElementById('balance').textContent = balance;
+        }
+
+        window.onload = function () {
+            document.getElementById('balance').textContent = balance;
+            startTimer(30, document.querySelector('#superCepatTimer'), document.getElementById('superCepatHistory'), 'superCepat');
+            startTimer(45, document.querySelector('#cepatTimer'), document.getElementById('cepatHistory'), 'cepat');
+            startTimer(60, document.querySelector('#standarTimer'), document.getElementById('standarHistory'), 'standar');
+        };
+    </script>
+</body>
+</html>
